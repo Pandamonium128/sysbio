@@ -1,4 +1,3 @@
-
 # Lab Notebook
 
 ## 2026-11-17: Baseline reproduced
@@ -20,7 +19,3 @@ All nodes settle to low, steady activity at baseline. Raw output:
 [baseline_original.csv](results/baseline/baseline_original.csv).
 
 **Snapshot:** git tag `baseline`
-## 2026-11-17: Baseline reproduced
-
-**Goal:** Run the lab's unmodified model in Python before adding FGF2.
-EOF
