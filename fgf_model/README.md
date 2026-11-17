@@ -96,6 +96,20 @@ We run the same model once per phase and compare.
 
 ---
 
+## Where we are now: Step 2, building the loop (switched off)
+
+**Step 1 (done):** We ran the lab's original model on our computers and saved the result. That is our **baseline**, the "before" picture everything else is compared to.
+
+**Step 2 (now):** We add FGF2 and its receptor FGFR to the model, along with the 4 connections in the table above. But we set the strength of each new connection to **zero**, so the loop is built but switched off.
+
+Why add something and then switch it off? It's like installing a new light with its switch in the off position, then checking that nothing else in the house changed. With the loop off, the model should give the **same answers as the lab's original**. A test script checks this automatically. If the answers match, we know we didn't break anything by accident.
+
+This is what keeps the project focused on **one question**. The rest of the lab's network stays exactly as published. Later, when we turn the loop on, any difference in the results comes from the FGF2 loop alone.
+
+**Next (Step 3):** Switch the loop on and compare "loop on" against "loop off," at rest and with the heart-attack hormone AngII added.
+
+---
+
 ## How the model works (no math needed)
 
 - Each protein has an **activity level from 0 (off) to 1 (fully on)**.
@@ -110,9 +124,10 @@ We run the same model once per phase and compare.
 | File | What it is |
 |---|---|
 | `README.md` | This overview |
-| *(coming)* model files | Our copy of the lab's Python model, with the FGF2 additions |
-| *(coming)* simulation scripts | Code that runs each scenario and makes the plots |
-| *(coming)* figures | Diagrams and results for the presentation |
+| `NOTEBOOK.md` | Dated lab notebook: what we ran, what we found |
+| `snm_1_1_rev4.py`, `snm_1_1_rev4_params.py` | Our copy of the lab's Python model (FGF2 additions coming in Step 2) |
+| `snm_1_1_rev4_run.py` | Script that runs the model and makes the plots |
+| `results/` | Saved outputs, one folder per scenario (`baseline/` so far) |
 
 The lab's original files (in `data/`, `utils/` and the other folders) are left untouched.
 
