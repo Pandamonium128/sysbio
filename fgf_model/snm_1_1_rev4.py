@@ -227,6 +227,7 @@ def ODEfunc(t,y,tau,ymax,w,n,EC50):
  
 def act(x, w, n, EC50): 
 	# hill activation function with parameters w (weight), n (Hill coeff), EC50 
+	x = max(x, 0)   # solver can step slightly below 0; negative x**n gives NaN
 	beta = ((EC50**n)-1)/(2*EC50**n-1) 
 	# changed from original lab code to run in python, not matlab
 	# K = (beta-1)**(1/n) 
