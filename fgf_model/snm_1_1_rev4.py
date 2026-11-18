@@ -111,7 +111,9 @@ def ODEfunc(t,y,tau,ymax,w,n,EC50):
 	paxillin = 106 
 	MLC = 107 
 	AT2R = 108 
-	dydt = np.zeros(109) 
+	FGF2 = 109 
+	FGFR = 110 
+	dydt = np.zeros(111) 
 	dydt[AngII] = (OR(w[0],AND(w[12],[act(y[AGT],w[12],n[12],EC50[12]),act(y[ACE],w[12],n[12],EC50[12])]))*ymax[AngII] - y[AngII])/tau[AngII] 
 	dydt[AT1R] = (OR(act(y[AngII],w[17],n[17],EC50[17]),act(y[tension],w[167],n[167],EC50[167]))*ymax[AT1R] - y[AT1R])/tau[AT1R] 
 	dydt[AGT] = (AND(w[26],[inhib(y[AT1R],w[26],n[26],EC50[26]),act(y[p38],w[26],n[26],EC50[26]),inhib(y[JNK],w[26],n[26],EC50[26])])*ymax[AGT] - y[AGT])/tau[AGT] 
@@ -197,7 +199,7 @@ def ODEfunc(t,y,tau,ymax,w,n,EC50):
 	dydt[proCIII] = (OR(AND(w[60],[act(y[CBP],w[60],n[60],EC50[60]),act(y[smad3],w[60],n[60],EC50[60]),inhib(y[epac],w[60],n[60],EC50[60])]),act(y[SRF],w[107],n[107],EC50[107]))*ymax[proCIII] - y[proCIII])/tau[proCIII] 
 	dydt[B3int] = (OR(AND(w[151],[act(y[tension],w[151],n[151],EC50[151]),inhib(y[thrombospondin4],w[151],n[151],EC50[151])]),act(y[osteopontin],w[155],n[155],EC50[155]))*ymax[B3int] - y[B3int])/tau[B3int] 
 	dydt[Src] = (OR(act(y[B3int],w[118],n[118],EC50[118]),act(y[PDGFR],w[125],n[125],EC50[125]))*ymax[Src] - y[Src])/tau[Src] 
-	dydt[Grb2] = (AND(w[120],[act(y[FAK],w[120],n[120],EC50[120]),act(y[Src],w[120],n[120],EC50[120])])*ymax[Grb2] - y[Grb2])/tau[Grb2] 
+	dydt[Grb2] = (OR(AND(w[120],[act(y[FAK],w[120],n[120],EC50[120]),act(y[Src],w[120],n[120],EC50[120])]),act(y[FGFR],w[175],n[175],EC50[175]))*ymax[Grb2] - y[Grb2])/tau[Grb2] 
 	dydt[p130Cas] = (OR(AND(w[124],[act(y[FAK],w[124],n[124],EC50[124]),act(y[Src],w[124],n[124],EC50[124])]),AND(w[126],[act(y[tension],w[126],n[126],EC50[126]),act(y[Src],w[126],n[126],EC50[126])]))*ymax[p130Cas] - y[p130Cas])/tau[p130Cas] 
 	dydt[YAP] = (OR(act(y[Factin],w[128],n[128],EC50[128]),act(y[AT1R],w[168],n[168],EC50[168]))*ymax[YAP] - y[YAP])/tau[YAP] 
 	dydt[MRTF] = (AND(w[134],[act(y[NFAT],w[134],n[134],EC50[134]),inhib(y[Gactin],w[134],n[134],EC50[134])])*ymax[MRTF] - y[MRTF])/tau[MRTF] 
@@ -221,6 +223,8 @@ def ODEfunc(t,y,tau,ymax,w,n,EC50):
 	dydt[paxillin] = (AND(w[158],[act(y[FAK],w[158],n[158],EC50[158]),act(y[Src],w[158],n[158],EC50[158]),act(y[MLC],w[158],n[158],EC50[158])])*ymax[paxillin] - y[paxillin])/tau[paxillin] 
 	dydt[MLC] = (act(y[ROCK],w[165],n[165],EC50[165])*ymax[MLC] - y[MLC])/tau[MLC] 
 	dydt[AT2R] = (act(y[AngII],w[170],n[170],EC50[170])*ymax[AT2R] - y[AT2R])/tau[AT2R] 
+	dydt[FGF2] = (OR(w[172],act(y[AP1],w[173],n[173],EC50[173]))*ymax[FGF2] - y[FGF2])/tau[FGF2] 
+	dydt[FGFR] = (act(y[FGF2],w[174],n[174],EC50[174])*ymax[FGFR] - y[FGFR])/tau[FGFR] 
 	return dydt 
 
 # utility functions
