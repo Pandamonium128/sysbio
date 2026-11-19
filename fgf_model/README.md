@@ -111,6 +111,7 @@ This is what keeps the project focused on **one question**. The rest of the lab'
 What we found so far:
 - **AngII turns the loop on.** With AngII, the cell makes almost 4 times as much FGF2 as at rest.
 - **The loop boosts the response, but only a little.** The scar-remodeling enzyme MMP2 goes up about 5% with the loop on. The relay protein ERK goes up about 3%.
+- **The loop raises collagen about 10%,** twice its effect on MMP2. MMP2 releases the active form of TGF-beta, the main signal for collagen, so the loop reaches collagen through MMP2.
 - **At rest, the loop does almost nothing.**
 
 So far the loop acts like a small volume boost, not a runaway amplifier. The model's built-in brakes (see above) are one likely reason. Details and the graph are in `NOTEBOOK.md`.

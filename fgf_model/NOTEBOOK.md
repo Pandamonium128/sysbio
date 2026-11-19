@@ -152,7 +152,34 @@ Final values at T = 100 (all species:
   FGFR input through the OR gate adds less; and ERK's negative feedback on MEK1 damps the change.
 - At rest the loop does almost nothing. The FGF2 at rest comes mostly from the outside input (0.1).
 
+**Collagen: how the loop reaches it**
+
+The lab's collagen rules are `smad3 & CBP & !epac => proCI` (r50) and `SRF => proCI` (r95), and the
+same for proCIII. CBP stays near 1, and SRF stays near 0 in these runs, so collagen follows smad3.
+The loop reaches smad3 through AP-1:
+
+    AP1 => latentTGFB (r58)  and  AP1 => proMMP2 (r29)
+    proMMP2 & latentTGFB => TGFB (r2: MMP2 activates latent TGF-beta)
+    TGFB => TGFB1R => smad3 => proCI, proCIII
+
+| Node (AngII, T = 100) | loop off | loop on | Change |
+|---|---|---|---|
+| latentTGFB | 0.395 | 0.410 | +4% |
+| proMMP2 | 0.645 | 0.676 | +5% |
+| TGFB (active) | 0.260 | 0.281 | +8% |
+| smad3 | 0.092 | 0.100 | +9% |
+| proCI (collagen I) | 0.045 | 0.050 | +10% |
+| proCIII (collagen III) | 0.045 | 0.050 | +10% |
+
+- The loop raises collagen about twice as much as MMP2 (+10% vs. +5%). Active TGF-beta needs both
+  MMP2 and latent TGF-beta (an AND rule), and the loop raises both, so the small increases compound.
+- Collagen stays low overall (0.05): in this model AngII alone is a weak collagen driver.
+  Direct TGF-beta input (w[1]) acts on smad3 more directly; not yet tested here.
+- proCI is still rising slightly at T = 100, so the steady-state difference may be a little larger.
+  At rest (gray lines), the loop has no effect on TGF-beta or collagen.
+
 **Open questions**
 - Does FGF2 stay high after AngII is removed (self-sustaining loop)?
 - Does the loop matter more when AT1R is reduced (ARB)?
+- Does the loop amplify collagen more when TGF-beta input is also raised (as after MI)?
 - How sensitive is the result to the feedback weight (0.8)?

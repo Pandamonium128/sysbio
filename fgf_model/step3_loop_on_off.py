@@ -2,7 +2,7 @@
 # Step 3: does the FGF2 loop change the response?
 # Four runs of the full lab network (+ FGF2/FGFR):
 #   loop off / on  x  at rest (AngII input 0.1) / AngII stimulated (0.7)
-# Saves a 4-panel figure and a CSV of final values to results/step3_loop_on_off/.
+# Saves a 6-panel figure (incl. TGFB and collagen I) and a CSV of final values to results/step3_loop_on_off/.
 import os
 
 import numpy as np
@@ -13,7 +13,7 @@ from snm_1_1_rev4_run import simulate, INPUTS, FGF_ON, RESULTS
 SCENARIO = 'step3_loop_on_off'
 T = 100                      # long enough for gene products (tau = 10) to settle
 ANGII_STIM = 0.7
-NODES = ['ERK', 'AP1', 'FGF2', 'proMMP2']
+NODES = ['ERK', 'AP1', 'FGF2', 'proMMP2', 'TGFB', 'proCI']   # proCI = collagen I
 
 CONDITIONS = {               # name: (AngII input weight, color)
     'rest': (0.1, 'tab:gray'),
@@ -40,7 +40,7 @@ def main():
             runs[cond, loop] = y
 
     # Figure: one panel per node; color = condition, line style = loop
-    fig, axes = plt.subplots(2, 2, figsize=(9, 6.5), sharex=True)
+    fig, axes = plt.subplots(3, 2, figsize=(9, 9.5), sharex=True)
     for ax, node in zip(axes.flat, NODES):
         i = names.index(node)
         for (cond, loop), y in runs.items():
@@ -48,7 +48,7 @@ def main():
                     label='%s, loop %s' % (cond, loop))
         ax.set_title(node)
         ax.set_ylim(bottom=0)
-    for ax in axes[1]:
+    for ax in axes[-1]:
         ax.set_xlabel('Time')
     for ax in axes[:, 0]:
         ax.set_ylabel('Fractional activation')
@@ -67,10 +67,10 @@ def main():
 
     # Short summary in the terminal
     print('Final values at T = %g' % T)
-    print('%-8s' % 'node' + ''.join('%16s' % ('%s/%s' % k) for k in runs))
-    for node in NODES + ['FGFR', 'Grb2', 'Ras']:
+    print('%-11s' % 'node' + ''.join('%16s' % ('%s/%s' % k) for k in runs))
+    for node in NODES + ['FGFR', 'Grb2', 'Ras', 'latentTGFB', 'smad3', 'proCIII']:
         i = names.index(node)
-        print('%-8s' % node + ''.join('%16.3f' % y[-1, i] for y in runs.values()))
+        print('%-11s' % node + ''.join('%16.3f' % y[-1, i] for y in runs.values()))
     return fig
 
 
