@@ -89,5 +89,7 @@ Mirror the lab's existing ET-1 autocrine loop (i9 => ET1, AP1 => ET1 w=0.8, ET1 
 ## Housekeeping
 - Done (checked 2026-11-17): the annotated `baseline` tag points to abd4644 ("Save baseline outputs
   and start lab notebook"), both locally and on origin. Do not move it again.
-- fgf_model/check_regression.py does not exist yet. Write it before the Step 2 code edits, so the
-  regression check can run.
+- PR #1 (Step 2) was merged into master by mistake (merge 81a8e09) and reverted (da4f935), so master
+  again equals the lab's code. Git counts those commits as already merged into master. If our work
+  ever goes into master, first revert the revert (`git revert da4f935`), or only Step 3+ will arrive.
+- When opening a PR, the base must be fgf-loop (GitHub defaults to master).
