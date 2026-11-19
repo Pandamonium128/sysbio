@@ -48,3 +48,42 @@ Compared with the lab's original ODE file, only our additions, the Hill function
 the clamp differ.
 
 **Snapshot:** git tag `fgf-off` (after merging branch `fgf2-step2` into `fgf-loop`)
+
+## 2026-11-18: Step 3, FGF2 loop on vs. off
+
+**Goal:** Does the FGF2 loop change the cell's response, at rest and after AngII stimulation?
+
+**What we did**
+- Ran the full network 4 times for T = 100 (long enough for proMMP2, tau = 10, to settle):
+  loop off / on × AngII input 0.1 (rest) / 0.7 (stimulated).
+- Script: `step3_loop_on_off.py`. Loop "on" uses the weights in `FGF_ON` (0.1, 0.8, 1, 1).
+
+**Result**
+
+![Step 3: loop off vs. on](results/step3_loop_on_off/step3_loop_on_off.png)
+
+Final values at T = 100 (all species:
+[step3_loop_on_off_final_values.csv](results/step3_loop_on_off/step3_loop_on_off_final_values.csv)):
+
+| Node | rest, off | rest, on | AngII, off | AngII, on | Change with AngII |
+|---|---|---|---|---|---|
+| ERK | 0.025 | 0.026 | 0.290 | 0.300 | +3% |
+| AP1 | 0.022 | 0.023 | 0.502 | 0.517 | +3% |
+| FGF2 | 0 | 0.106 | 0 | 0.396 | loop active |
+| FGFR | 0 | 0.054 | 0 | 0.290 | |
+| Grb2 | 0 | 0.024 | 0.001 | 0.196 | |
+| Ras | 0.050 | 0.057 | 0.539 | 0.594 | +10% |
+| proMMP2 | 0.019 | 0.020 | 0.645 | 0.676 | +5% |
+
+**Interpretation**
+- AngII switches the loop on: FGF2 rises from 0.106 at rest to 0.396.
+- The loop amplifies the AngII response, but only a little: Ras +10%, ERK +3%, proMMP2 +5%.
+  The effect shrinks along the chain from Ras to ERK.
+- Likely reasons (not yet tested): AngII already drives Ras strongly through AT1R, so the extra
+  FGFR input through the OR gate adds less; and ERK's negative feedback on MEK1 damps the change.
+- At rest the loop does almost nothing. The FGF2 at rest comes mostly from the outside input (0.1).
+
+**Open questions**
+- Does FGF2 stay high after AngII is removed (self-sustaining loop)?
+- Does the loop matter more when AT1R is reduced (ARB)?
+- How sensitive is the result to the feedback weight (0.8)?
