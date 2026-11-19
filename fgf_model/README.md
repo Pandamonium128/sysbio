@@ -96,17 +96,27 @@ We run the same model once per phase and compare.
 
 ---
 
-## Where we are now: Step 2, building the loop (switched off)
+## Where we are now: Step 3, switching the loop on
 
 **Step 1 (done):** We ran the lab's original model on our computers and saved the result. That is our **baseline**, the "before" picture everything else is compared to.
 
-**Step 2 (now):** We add FGF2 and its receptor FGFR to the model, along with the 4 connections in the table above. But we set the strength of each new connection to **zero**, so the loop is built but switched off.
+**Step 2 (done):** We added FGF2 and its receptor FGFR to the model, along with the 4 connections in the table above. But we set the strength of each new connection to **zero**, so the loop is built but switched off.
 
 Why add something and then switch it off? It's like installing a new light with its switch in the off position, then checking that nothing else in the house changed. With the loop off, the model should give the **same answers as the lab's original**. A test script checks this automatically. If the answers match, we know we didn't break anything by accident.
 
 This is what keeps the project focused on **one question**. The rest of the lab's network stays exactly as published. Later, when we turn the loop on, any difference in the results comes from the FGF2 loop alone.
 
-**Next (Step 3):** Switch the loop on and compare "loop on" against "loop off," at rest and with the heart-attack hormone AngII added.
+**Step 3 (now):** We switched the loop on and compared "loop on" against "loop off," at rest and with the heart-attack hormone AngII added.
+
+What we found so far:
+- **AngII turns the loop on.** With AngII, the cell makes almost 4 times as much FGF2 as at rest.
+- **The loop boosts the response, but only a little.** The scar-remodeling enzyme MMP2 goes up about 5% with the loop on. The relay protein ERK goes up about 3%.
+- **The loop raises collagen about 10%,** twice its effect on MMP2. MMP2 releases the active form of TGF-beta, the main signal for collagen, so the loop reaches collagen through MMP2.
+- **At rest, the loop does almost nothing.**
+
+So far the loop acts like a small volume boost, not a runaway amplifier. The model's built-in brakes (see above) are one likely reason. Details and the graph are in `NOTEBOOK.md`.
+
+**Next (Step 4):** Run the heart-attack phases (inflammatory, proliferative, scar), and test the ARB drug, to see if the loop matters more at some stages.
 
 ---
 
