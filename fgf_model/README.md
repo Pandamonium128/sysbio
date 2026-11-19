@@ -146,6 +146,7 @@ The lab's original files (in `data/`, `utils/` and the other folders) are left u
 | ERK | A central relay protein; when on, it drives growth and remodeling genes |
 | AP-1 | A gene switch in the nucleus |
 | FGF2 / FGFR | A growth factor and its receptor |
+| Grb2 | Adapter protein that connects activated receptors to the Ras relay chain |
 | MMP2 | An enzyme that breaks down and remodels tissue (our main output) |
 | Autocrine loop | A cell responding to a signal it made itself |
 | ARB | Angiotensin receptor blocker, a heart drug that blocks AT1R |
